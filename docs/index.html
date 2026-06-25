@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Folio MCP: Folio-kontoen din, rett i Claude</title>
-  <meta name="description" content="Åpen kildekode MCP-server som kobler Claude til Folio-bedriftskontoen din. Kjører lokalt, og API-nøkkelen forlater aldri maskinen din.">
-  <meta property="og:title" content="Folio MCP: Folio-kontoen din, rett i Claude">
-  <meta property="og:description" content="Spør Claude om saldo, transaksjoner og bilag. Last ned, dobbeltklikk, lim inn API-nøkkel. Ferdig.">
+  <title>Folio MCP: Claude-verktøy for Folio-kunder</title>
+  <meta name="description" content="Åpen kildekode-prosjekt av Henrik Kvamme som kobler Claude til Folio-bedriftskontoen din. Ikke laget av eller godkjent av Folio.">
+  <meta property="og:title" content="MCP for Folio i Claude">
+  <meta property="og:description" content="Åpen kildekode av Henrik Kvamme. Ikke laget av eller godkjent av Folio.">
   <meta property="og:image" content="https://folio.henrikkvamme.no/og.png">
   <meta property="og:url" content="https://folio.henrikkvamme.no/">
   <meta name="twitter:card" content="summary_large_image">
@@ -26,22 +26,23 @@
     }
 
     :root {
-      --purple: #5A3DE6;
-      --purple-hover: #4D34C6;
-      --purple-deep: #3B2D81;
-      --ink: #1D1D1D;
-      --muted: #72707E;
-      --border: #CDCADB;
-      --bg: #F8F8FB;
-      --lavender: #DED8FA;
-      --lilac: #BDB2F5;
-      --coral: #FDC7BD;
-      --mint: #99E2CD;
+      --accent: oklch(47% 0.088 184);
+      --accent-hover: oklch(42% 0.085 184);
+      --accent-deep: oklch(31% 0.064 184);
+      --ink: oklch(21% 0.014 160);
+      --muted: oklch(48% 0.018 160);
+      --border: oklch(82% 0.018 160);
+      --bg: oklch(97% 0.006 160);
+      --paper: oklch(99% 0.004 160);
+      --soft: oklch(92% 0.024 170);
+      --blue: oklch(82% 0.075 230);
+      --amber: oklch(82% 0.114 82);
+      --green: oklch(80% 0.091 155);
       --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    ::selection { background: var(--lavender); color: var(--ink); }
+    ::selection { background: var(--soft); color: var(--ink); }
 
     html, body { height: 100%; }
 
@@ -87,7 +88,7 @@
       font-size: 0.95rem;
       font-weight: 500;
     }
-    nav a:hover { color: var(--purple-deep); }
+    nav a:hover { color: var(--accent-deep); }
     nav svg { display: block; }
 
     main {
@@ -104,13 +105,19 @@
       padding: 0.75rem 0;
     }
 
-    .mark { display: block; }
+    .notice {
+      color: var(--accent-deep);
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.35;
+      text-wrap: balance;
+    }
 
     h1 {
       font-weight: 900;
       font-size: clamp(2.5rem, 6.5vw, 4rem);
       line-height: 1.06;
-      letter-spacing: -0.015em;
+      letter-spacing: 0;
       text-wrap: balance;
     }
 
@@ -125,11 +132,11 @@
       font-weight: 600;
       font-size: 1rem;
       color: var(--ink);
-      background: #fff;
-      border: 2px solid var(--ink);
-      border-radius: 14px 14px 14px 4px;
+      background: var(--paper);
+      border: 1px solid var(--ink);
+      border-radius: 8px 8px 8px 3px;
       padding: 0.6rem 1.1rem;
-      box-shadow: 3px 3px 0 var(--lavender);
+      box-shadow: 3px 3px 0 var(--soft);
     }
     @media (prefers-reduced-motion: no-preference) {
       .prompt span { transition: opacity 0.35s; }
@@ -163,9 +170,9 @@
       line-height: 1;
       margin-top: 0.1rem;
     }
-    .badge.lilac { background: var(--lilac); }
-    .badge.coral { background: var(--coral); }
-    .badge.mint  { background: var(--mint); }
+    .badge.blue { background: var(--blue); }
+    .badge.amber { background: var(--amber); }
+    .badge.green { background: var(--green); }
 
     .step b {
       display: block;
@@ -181,23 +188,23 @@
       display: block;
     }
     .step code { font-family: var(--mono); font-size: 0.78rem; }
-    .step a { color: var(--purple); text-decoration: none; border-bottom: 1px solid var(--lavender); }
-    .step a:hover { color: var(--purple-deep); }
+    .step a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--soft); }
+    .step a:hover { color: var(--accent-deep); }
 
     .cta {
       display: inline-block;
-      background: var(--purple);
-      color: #fff;
+      background: var(--accent);
+      color: var(--paper);
       font-weight: 600;
       font-size: 1.05rem;
       text-decoration: none;
       padding: 0.85rem 1.6rem 0.95rem;
       border-radius: 8px;
-      box-shadow: inset 0 -3px var(--purple-deep);
+      box-shadow: inset 0 -3px var(--accent-deep);
     }
-    .cta:hover { background: var(--purple-hover); }
-    .cta:active { transform: translateY(1px); box-shadow: inset 0 -2px var(--purple-deep); }
-    .cta:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; border-radius: 12px; }
+    .cta:hover { background: var(--accent-hover); }
+    .cta:active { transform: translateY(1px); box-shadow: inset 0 -2px var(--accent-deep); }
+    .cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 12px; }
 
     .cta-meta {
       display: block;
@@ -214,15 +221,15 @@
       font-family: var(--mono);
       font-size: 0.8rem;
       color: var(--ink);
-      background: #fff;
+      background: var(--paper);
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 0.2rem 0.55rem;
       cursor: pointer;
     }
-    .dev button:hover { border-color: var(--purple); }
-    .dev button.copied { border-color: var(--mint); background: #E5F8F3; }
-    .dev button:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+    .dev button:hover { border-color: var(--accent); }
+    .dev button.copied { border-color: var(--green); background: var(--soft); }
+    .dev button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     footer {
       text-align: center;
@@ -245,13 +252,9 @@
 <body>
   <header>
     <a class="wordmark" href="">
-      <svg width="24" height="26" viewBox="-1 -1 34 36" aria-hidden="true">
-        <g stroke="#000" stroke-linecap="square" stroke-miterlimit="10" stroke-width="2">
-          <path d="m19 9v24h-18v-28a4 4 0 0 1 4-4" fill="#fff"/>
-          <path d="m1 19a4 4 0 0 1 4-4" fill="none"/>
-          <path d="m27 9h-18v-4a4 4 0 0 0 -4-4h18a4 4 0 0 1 4 4z" fill="#bdb2f5"/>
-          <path d="m27 23h-18v-4a4 4 0 0 0 -4-4h18a4 4 0 0 1 4 4z" fill="#fdc7bd"/>
-        </g>
+      <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true">
+        <rect x="3" y="5" width="22" height="18" rx="4" fill="var(--soft)" stroke="currentColor" stroke-width="2"/>
+        <path d="m9 12 3 3-3 3M15 18h5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
       </svg>
       Folio MCP
     </a>
@@ -273,19 +276,12 @@
   </header>
 
   <main>
-    <svg class="mark" width="48" height="53" viewBox="-1 -1 34 36" aria-hidden="true">
-      <g stroke="#000" stroke-linecap="square" stroke-miterlimit="10" stroke-width="2">
-        <path d="m19 9v24h-18v-28a4 4 0 0 1 4-4" fill="#fff"/>
-        <path d="m1 19a4 4 0 0 1 4-4" fill="none"/>
-        <path d="m27 9h-18v-4a4 4 0 0 0 -4-4h18a4 4 0 0 1 4 4z" fill="#bdb2f5"/>
-        <path d="m27 23h-18v-4a4 4 0 0 0 -4-4h18a4 4 0 0 1 4 4z" fill="#fdc7bd"/>
-      </g>
-    </svg>
+    <p class="notice">Et community-prosjekt av Henrik Kvamme.</p>
 
-    <h1>Folio-kontoen din,<br>rett i Claude.</h1>
+    <h1>MCP for Folio<br>i Claude.</h1>
 
     <p class="sub">
-      Spør om saldo, finn transaksjoner, last opp bilag og lag betalingsutkast.
+      Spør Claude om saldo, transaksjoner, bilag og betalingsutkast via Folios API.
       Alt kjører lokalt, og API-nøkkelen lagres trygt i nøkkelringen på din maskin.
     </p>
 
@@ -293,21 +289,21 @@
 
     <div class="steps">
       <div class="step">
-        <span class="badge lilac">1</span>
+        <span class="badge blue">1</span>
         <div>
           <b>Last ned</b>
           <span>Hele verktøyet i én fil, <code>folio-mcp.mcpb</code></span>
         </div>
       </div>
       <div class="step">
-        <span class="badge coral">2</span>
+        <span class="badge amber">2</span>
         <div>
           <b>Dobbeltklikk</b>
           <span>Claude Desktop installerer den selv</span>
         </div>
       </div>
       <div class="step">
-        <span class="badge mint">3</span>
+        <span class="badge green">3</span>
         <div>
           <b>Lim inn API-nøkkel</b>
           <span>Hent den under <a href="https://app.folio.no/til/api-tilgang">API-tilgang i Folio</a></span>
@@ -328,7 +324,7 @@
   </main>
 
   <footer>
-    Åpen kildekode (MIT) · Uoffisielt prosjekt, ikke tilknyttet Folio ·
+    Åpen kildekode (MIT) · Ikke laget av eller godkjent av Folio ·
     Betalinger blir kun utkast som du godkjenner i Folio-appen
   </footer>
 

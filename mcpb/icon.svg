@@ -1,10 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <g transform="translate(256 256) scale(12.5) translate(-16 -17)">
-    <g stroke="#000" stroke-linecap="square" stroke-miterlimit="10" stroke-width="2">
-      <path d="m19 9v24h-18v-28a4 4 0 0 1 4-4" fill="#fff"/>
-      <path d="m1 19a4 4 0 0 1 4-4" fill="none"/>
-      <path d="m27 9h-18v-4a4 4 0 0 0 -4-4h18a4 4 0 0 1 4 4z" fill="#bdb2f5"/>
-      <path d="m27 23h-18v-4a4 4 0 0 0 -4-4h18a4 4 0 0 1 4 4z" fill="#fdc7bd"/>
-    </g>
-  </g>
+  <rect width="512" height="512" rx="112" fill="#f4f7f3"/>
+  <rect x="78" y="118" width="356" height="276" rx="48" fill="#fbfcf8" stroke="#17211d" stroke-width="30"/>
+  <path d="m170 244 54 54-54 54M270 352h86" fill="none" stroke="#1f756a" stroke-linecap="round" stroke-linejoin="round" stroke-width="34"/>
+  <circle cx="176" cy="184" r="21" fill="#e6b84f"/>
+  <circle cx="248" cy="184" r="21" fill="#8dccaa"/>
 </svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1260" viewBox="0 0 2400 1260">
+  <defs>
+    <style>
+      @font-face {
+        font-family: "Hanken Grotesk";
+        src: url("fonts/hanken-grotesk-latin.woff2") format("woff2");
+        font-weight: 400 900;
+      }
+      text { font-family: "Hanken Grotesk", system-ui, sans-serif; }
+    </style>
+  </defs>
+  <rect width="2400" height="1260" fill="#f4f7f3"/>
+  <rect x="260" y="218" width="1880" height="824" rx="44" fill="#fbfcf8" stroke="#ccd5cf" stroke-width="4"/>
+  <g transform="translate(1038 166)">
+    <rect x="0" y="0" width="324" height="250" rx="44" fill="#fbfcf8" stroke="#17211d" stroke-width="24"/>
+    <path d="m82 112 46 46-46 46M170 204h80" fill="none" stroke="#1f756a" stroke-linecap="round" stroke-linejoin="round" stroke-width="28"/>
+    <circle cx="88" cy="60" r="18" fill="#e6b84f"/>
+    <circle cx="152" cy="60" r="18" fill="#8dccaa"/>
+  </g>
+  <text x="1200" y="590" text-anchor="middle" fill="#17211d" font-size="148" font-weight="900">MCP for Folio</text>
+  <text x="1200" y="760" text-anchor="middle" fill="#17211d" font-size="148" font-weight="900">i Claude.</text>
+  <text x="1200" y="908" text-anchor="middle" fill="#65716b" font-size="56" font-weight="700">Et community-prosjekt av Henrik Kvamme</text>
+  <text x="1200" y="995" text-anchor="middle" fill="#65716b" font-size="48" font-weight="700">folio-mcp · åpen kildekode · kjører lokalt</text>
+</svg>
